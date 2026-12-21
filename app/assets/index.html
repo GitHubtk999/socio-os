@@ -150,7 +150,7 @@ nav{right:auto;left:50%;transform:translateX(-50%);top:6px}
 <div class="strip" style="padding:2px 0 10px">
 <button class="chip" onclick="ocasiao(3,'Fechar a primeira venda de site hoje')">💰 Vender site</button>
 <button class="chip" onclick="ocasiao(0,'Postar produto da vitrine Shopee com maior comissão')">🛍️ Shopee</button>
-<button class="chip" onclick="ocasiao(1,'Preparar o capítulo 3 da Casa Que Ninguém Entra')">🎬 Capítulo novo</button>
+<button class="chip" onclick="ocasiao(1,'Preparar o próximo vídeo de história animada do ClipVaulth')">🎬 Vídeo novo</button>
 <button class="chip" onclick="ocasiao(4,'Revisar caixa, fundo e alertas do Mercado Bitcoin')">📊 Revisar caixa</button>
 <button class="chip" onclick="ocasiao(9,'Organizar as missões e a rotina de hoje')">🗂️ Organizar dia</button>
 <button class="chip" onclick="reuniao();document.getElementById('ata').scrollIntoView({behavior:'smooth'})">🎙️ Reunião agora</button>
@@ -205,7 +205,7 @@ nav{right:auto;left:50%;transform:translateX(-50%);top:6px}
 <div class="secTitle">Frota e Reunião</div><section id="frota" class="sec">
 <img class="banner" src="agents.webp" alt=""><div class="card"><h2>Frota de agentes</h2><div id="agentes"></div></div>
 <div class="card"><h2>Sala de reunião</h2><input id="pauta" placeholder="Pauta: ex. fechar a primeira venda de site">
-<button onclick="reuniao()">Gerar ata</button><button onclick="ouvir()">🔊 Ouvir reunião</button><button class="ghost" onclick="parar()">Parar voz</button>
+<button onclick="reuniaoVoz()">🎤 Falar a pauta</button><button onclick="reuniao()">Reunião (texto)</button><button onclick="ouvir()">🔊 Ouvir reunião</button><button class="ghost" onclick="parar()">Parar voz</button><p class="muted" id="sttTxt">Ligação de voz: fala a pauta no microfone, os agentes pensam e respondem falando, um de cada vez.</p>
 <div id="ata"></div><button class="ghost" onclick="copiarAta()">Copiar ata</button><h2 style="margin-top:16px">Atas anteriores</h2><div id="atasHist" class="muted"></div></div>
 </section>
 
@@ -214,8 +214,17 @@ nav{right:auto;left:50%;transform:translateX(-50%);top:6px}
 <div class="card"><h2>Rotina de hoje</h2><label><input type="checkbox" id="agua" onchange="rotina()">Água</label><label><input type="checkbox" id="treino" onchange="rotina()">Treino</label><label><input type="checkbox" id="sono" onchange="rotina()">Sono</label></div>
 <div class="card"><h2>Scanner de golpe</h2><textarea id="golpe" rows="4" placeholder="Cola aqui a mensagem suspeita"></textarea><button onclick="scanner()">Analisar risco</button><p id="golpeTxt" class="muted"></p></div>
 <div class="card"><h2>Diário de decisões</h2><textarea id="decisao" rows="3" placeholder="Decisão de hoje…"></textarea><button onclick="salvarDecisao()">Registrar</button><div id="decisoes" class="muted"></div></div>
-<div class="card"><h2>ClipVaulth Studio</h2><p style="line-height:1.6;margin:0">Mistério Animado — A Casa Que Ninguém Entra.<br>Capítulos 1 e 2 no ar. Próximo: capítulo 3, com diálogo, cortes rápidos e texto frase a frase.</p><div class="chips" style="margin-top:10px"><span class="chip">Instagram @cliipvaulth</span><span class="chip">TikTok @clipvaulth8</span><span class="chip">seg • qua • sex 19h</span></div></div>
-<div class="card"><h2>Contas conectadas</h2><div class="chips"><span class="chip">Instagram</span><span class="chip">TikTok</span><span class="chip">WhatsApp</span><span class="chip">Gmail</span><span class="chip">Spotify</span><span class="chip">GitHub</span><span class="chip">Kiwify</span><span class="chip">Shopee</span></div><p class="muted">Execução das contas acontece pelo Sócio no chat, com tua aprovação.</p></div>
+<div class="card"><h2>ClipVaulth Studio</h2><p style="line-height:1.6;margin:0">Histórias animadas em 1 minuto — cada vídeo uma cidade impossível, final comenta parte 2.<br>Estoque postando 3x/dia (12h/18h/21h) no Instagram e TikTok.</p><div class="chips" style="margin-top:10px"><span class="chip">Instagram @cliipvaulth</span><span class="chip">TikTok @clipvaulth8</span><span class="chip">12h • 18h • 21h</span></div></div>
+<div class="card"><h2>Contas — estado real</h2>
+<div class="stat"><span>Instagram @cliipvaulth</span><b>conectado ao Sócio</b></div>
+<div class="stat"><span>TikTok @clipvaulth8 / @joindica380</span><b>via Sócio</b></div>
+<div class="stat"><span>Gmail</span><b>conectado (resumo 08:03)</b></div>
+<div class="stat"><span>Spotify</span><b>conectado ao Sócio, não a este app</b></div>
+<div class="stat"><span>GitHub GitHubtk999/socio-os</span><b>conectado</b></div>
+<div class="stat"><span>WhatsApp</span><b>conectado ao Sócio</b></div>
+<div class="stat"><span>Shopee afiliado mvo_vhb5nn</span><b>manual no app Shopee</b></div>
+<div class="stat"><span>Kiwify</span><b>login no cofre, sem conector</b></div>
+<p class="muted">Este app não controla essas contas direto: execução é pelo Sócio no chat, com tua aprovação. Sem indicador falso.</p></div>
 <div class="card"><h2>Dados do app</h2><button onclick="exportar()">Exportar dados</button><button class="ghost" onclick="if(confirm('Apagar todos os dados salvos neste aparelho?')){localStorage.clear();pintar();alert('Dados apagados.')}">Apagar dados</button></div>
 <div class="card"><h2>Me surpreende</h2><button onclick="surpreende()">✨ Sortear ideia</button><p id="surpresa" style="line-height:1.6"></p></div>
 </section>
@@ -254,18 +263,36 @@ function salvarDecisao(){const t=$('decisao').value.trim();if(!t)return;const a=
 function scanner(){const t=$('golpe').value.toLowerCase();let s=0;const sinais=[];[['pix',18],['urgente',14],['código',20],['senha',20],['prêmio',16],['bloqueada',14],['taxa',12],['clique',10],['link',8]].forEach(w=>{if(t.includes(w[0])){s+=w[1];sinais.push(w[0])}});
  $('golpeTxt').innerHTML='Risco <b>'+(s>=50?'ALTO':s>=20?'MÉDIO':'BAIXO')+' ('+Math.min(100,s)+'/100)</b>'+(sinais.length?' — sinais: '+sinais.join(', '):'')+'. Triagem por regras, não é garantia. Nunca passe código nem pague taxa pra liberar prêmio.'}
 function surpreende(){const i=['Manda a demo pra um negócio que tu conhece ainda hoje, sem falar preço.','Posta o produto de maior comissão da tua vitrine Shopee.','Estuda uma aula do Fórmula do Dólar e anota três ideias no diário.','Toca na nuvenzinha, olha o céu azul e lembra por que começou.','Revisa o fundo: quanto falta pra primeira meta de R$ 500?'];$('surpresa').textContent=i[Math.floor(Math.random()*i.length)]}
+const BACKEND='https://socio-os.joaovictordosanjos824.workers.dev';
 let turnos=[];
-function reuniao(){
+const NOME_AG={socio:'Sócio',marketing:'Marketing',loja:'Loja','cripto-financas':'Cripto/Finanças',organizador:'Organizador'};
+async function reuniao(){
  const p=$('pauta').value.trim()||'fechar a primeira venda de site';
- turnos=[
-  ['Sócio','Reunião aberta, senhor. Pauta de hoje: '+p+'. Quero plano curto e executável.'],
-  ['Marketing','A abordagem é elogio, observação e demo antes de qualquer preço. Preço frio espanta cliente.'],
-  ['Loja','Pacote Essencial de 497 reais, metade no Pix pra começar. Só o site, sem domínio nem integração.'],
-  ['Cripto/Finanças','O dinheiro da venda vai pro fundo separado. Caixa principal intocado, regra de parada valendo.'],
-  ['Organizador','Decisão registrada: executar hoje e revisar o resultado amanhã no briefing.'],
-  ['Sócio','Ata fechada. Agora é contigo, patrão: manda a primeira mensagem.']];
- $('ata').innerHTML=turnos.map((t,i)=>'<div class="turno" id="turno'+i+'"><b>'+t[0]+':</b> '+t[1]+'<br><button class="ghost" onclick="ouvirTurno('+i+')">🔊 Ouvir este turno</button></div>').join('');
+ $('ata').innerHTML='<div class="turno">⏳ Agentes pensando na pauta: <b>'+p.replace(/</g,'&lt;')+'</b>…</div>';
+ try{
+  const r=await fetch(BACKEND+'/meeting',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({topic:p})});
+  const d=await r.json().catch(()=>({}));
+  if(!d.turns||!d.turns.length)throw new Error(d.error||('HTTP '+r.status));
+  turnos=d.turns.map(t=>[NOME_AG[t.agent]||t.agent,t.reply,t.provider+' · '+t.model]);
+  $('ata').innerHTML=turnos.map((t,i)=>'<div class="turno" id="turno'+i+'"><b>'+t[0]+':</b> '+t[1].replace(/</g,'&lt;')+'<br><span class="muted">IA real · '+t[2]+'</span> <button class="ghost" onclick="ouvirTurno('+i+')">🔊 Ouvir</button></div>').join('')
+   +(d.ok?'':'<p class="muted">⚠️ Reunião parcial: '+(d.error||'provedor falhou')+' — ata só com os turnos reais acima.</p>');
+  const a=JSON.parse(ls.atas||'[]');a.unshift({pauta:p,data:new Date().toLocaleString('pt-BR'),ata:turnos.map(t=>t[0]+': '+t[1]).join('\n')});
+  ls.atas=JSON.stringify(a.slice(0,10));pintar();toast('Ata real gerada e salva');
+  return true;
+ }catch(e){
+  turnos=[];
+  $('ata').innerHTML='<div class="turno">⚠️ Reunião não aconteceu: '+e.message+'. Sem ata inventada — tenta de novo com internet.</div>';
+  return false;
+ }
 }
+function reuniaoVoz(){
+ if(window.AndroidSTT&&AndroidSTT.isAvailable()){parar();$('sttTxt').textContent='🎤 Ouvindo… fala a pauta, patrão.';AndroidSTT.start()}
+ else{$('sttTxt').textContent='⚠️ Microfone/reconhecimento de voz indisponível neste aparelho — escreve a pauta e toca em Reunião (texto).';$('pauta').focus()}
+}
+window.onSttPartial=function(t){$('pauta').value=t;$('sttTxt').textContent='🎤 Ouvindo: '+t};
+window.onSttResult=async function(t){$('pauta').value=t;$('sttTxt').textContent='Ouvi: "'+t+'" — agentes pensando…';
+ if(await reuniao())ouvir()};
+window.onSttError=function(m){$('sttTxt').textContent='⚠️ Não ouvi direito ('+m+'). Tenta de novo ou escreve a pauta.'};
 function parar(){speechSynthesis.cancel();document.querySelectorAll('.turno').forEach(t=>t.classList.remove('falando'))}
 function ouvir(){
  if(!turnos.length)reuniao();
@@ -313,15 +340,13 @@ const _pintar=pintar;pintar=function(){_pintar();pintarMissoes();
  $('prospectos').innerHTML=(JSON.parse(ls.prospectos||'[]')).map(x=>'<div class="item"><b>'+x.nome+'</b> '+(x.seg?'• '+x.seg:'')+'<br><span class="muted">'+x.etapa+' • desde '+x.data+'</span></div>').join('')||'<p class="muted">Nenhum prospecto ainda. Adiciona o primeiro negócio que tu conhece.</p>';
  $('lancamentos').innerHTML=(JSON.parse(ls.lancamentos||'[]')).slice(0,6).map(l=>'<div class="stat"><span>'+l.desc+' <span class="muted">'+l.data+'</span></span><b style="color:'+(l.valor>=0?'#34d399':'#f87171')+'">'+fmt(l.valor)+'</b></div>').join('');
  $('atasHist').innerHTML=(JSON.parse(ls.atas||'[]')).slice(0,5).map(a=>'<div class="item"><b>'+a.pauta+'</b><br><span class="muted">'+a.data+'</span></div>').join('')||'Nenhuma ata salva ainda.'};
-const _reuniao=reuniao;reuniao=function(){_reuniao();
- const a=JSON.parse(ls.atas||'[]');a.unshift({pauta:$('pauta').value.trim()||'reunião',data:new Date().toLocaleString('pt-BR')});
- ls.atas=JSON.stringify(a.slice(0,10));pintar();toast('Ata gerada e salva')};
+
 
 /* ===== Comando (referência Frota) + voz nativa ===== */
 let agenteSel=0;
 const RESP={
  'Marketing':'Plano: elogio específico, observação e demo antes de preço. Eu preparo a mensagem, tu manda.',
- 'Roteiro':'Capítulo 3 estruturado: gancho nos 2 primeiros segundos, diálogo, virada e suspense final.',
+ 'Roteiro':'História fechada em 1 minuto: gancho nos 2s, virada e pergunta final de 1 palavra.',
  'Imagem/Vídeo':'Só me acorda quando for gerar de verdade — sou o agente mais caro da frota.',
  'Loja':'Pacote Essencial 497, metade no Pix. Prospecto novo entra no CRM da aba Negócios.',
  'Cripto/Finanças':'Caixa protegido, fundo separado. Lembra dos R$ 46,80 em reais no Mercado Bitcoin antes do dia 20.',
@@ -331,7 +356,7 @@ const RESP={
  'Música':'Spotify conectado pelo Sócio no chat. Aqui eu organizo as ideias de playlist.',
  'Organizador':'Resumo do Gmail todo dia por volta das 08:03 e missões do dia na aba Painel.'};
 function pintarRail(){
- $('rail').innerHTML=AG.map((a,i)=>'<div class="agentcard'+(i===agenteSel?' sel':'')+'" onclick="selAgente('+i+')"><div class="ava">'+a[0][0]+'</div><b>'+a[0]+'</b><div class="muted">'+a[1]+'</div><div class="status'+(i===2?' idle':'')+'">'+(i===2?'Dormindo':'Trabalhando')+'</div></div>').join('');
+ $('rail').innerHTML=AG.map((a,i)=>'<div class="agentcard'+(i===agenteSel?' sel':'')+'" onclick="selAgente('+i+')"><div class="ava">'+a[0][0]+'</div><b>'+a[0]+'</b><div class="muted">'+a[1]+'</div><div class="status'+(i===2?' idle':'')+'">'+(i===2?'Sob demanda':'Conectado')+'</div></div>').join('');
  $('chatTitulo').textContent='Conversa • '+AG[agenteSel][0];
  $('statusStrip').innerHTML='<span class="chip">Frota 10 agentes</span><span class="chip">Caixa '+fmt(ls.caixa||585)+'</span><span class="chip">Fundo '+fmt(ls.fundo||0)+'</span><span class="chip">XP '+(+ls.xp||0)+'</span>';
 }
@@ -351,8 +376,7 @@ function desbloquear(){if($('pinInput').value===ls.pin){$('lock').style.display=
 if(ls.pin)$('lock').style.display='flex';
 function salvarChat(quem,texto,classe){const a=JSON.parse(ls.chatHist||'[]');a.push({quem,texto,classe});ls.chatHist=JSON.stringify(a.slice(-60))}
 const _bolha=bolha;bolha=function(quem,texto,classe){salvarChat(quem,texto.replace(/<[^>]*>/g,''),classe);return _bolha(quem,texto,classe)};
-const BACKEND='https://socio-os.joaovictordosanjos824.workers.dev';
-const SLUG={'Marketing':'marketing','Roteiro':'marketing','Imagem/Vídeo':'marketing','Loja':'loja','Cripto/Finanças':'cripto-financas','Pesquisa':'organizador','Atendimento':'loja','Ideias':'marketing','Música':'organizador','Organizador':'organizador'};
+const SLUG={'Marketing':'marketing','Roteiro':'roteiro','Imagem/Vídeo':'imagem-video','Loja':'loja','Cripto/Finanças':'cripto-financas','Pesquisa':'pesquisa','Atendimento':'atendimento','Ideias':'ideias','Música':'musica','Organizador':'organizador'};
 async function perguntarIA(agenteNome,texto,dig){
  const hist=JSON.parse(ls.chatHist||'[]').slice(-12).map(m=>({role:m.classe==='user'?'user':'assistant',content:m.texto}));
  try{
@@ -389,6 +413,7 @@ function enviarTurno(i){if(!falando)return;
  turnoAtual=i;const t=turnos[i];
  AndroidTTS.speakTurn(i,t[0],t[0]+'. '+t[1],0.88+(i%4)*0.11,0.97)}
 window.onTtsTurnStart=function(i){document.querySelectorAll('.turno').forEach(x=>x.classList.remove('falando'));
+ const nome=turnos[i]&&turnos[i][0];document.querySelectorAll('.agentcard').forEach(c=>{const on=c.querySelector('b')&&c.querySelector('b').textContent===nome;c.style.boxShadow=on?'0 0 26px rgba(56,189,248,.95)':'';c.style.borderColor=on?'#bae6fd':''});
  const el=$('turno'+i);if(el){el.classList.add('falando');el.scrollIntoView({behavior:'smooth',block:'center'})}};
 window.onTtsTurnDone=function(i){const el=$('turno'+i);if(el)el.classList.remove('falando');
  if(falando&&i===turnoAtual)enviarTurno(i+1)};
