@@ -1,0 +1,415 @@
+<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>SócioOS3</title>
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;font-family:system-ui,-apple-system,sans-serif;color:#e2f0ff;background:#01040c;min-height:100vh;overflow-x:hidden;padding-bottom:104px}
+.bg{position:fixed;inset:0;background:radial-gradient(700px 420px at 50% -5%,rgba(14,116,233,.5),transparent 65%),radial-gradient(500px 300px at 90% 30%,rgba(2,132,199,.22),transparent 60%),linear-gradient(180deg,#03122b,#01040c 55%);z-index:-2}
+.grid{position:fixed;inset:0;background-image:linear-gradient(rgba(56,189,248,.055) 1px,transparent 1px),linear-gradient(90deg,rgba(56,189,248,.055) 1px,transparent 1px);background-size:44px 44px;mask-image:radial-gradient(80% 60% at 50% 0%,#000,transparent);z-index:-1}
+header{text-align:center;padding:26px 16px 6px}
+.ringwrap{position:relative;width:168px;height:168px;margin:0 auto}
+.ring{position:absolute;inset:0;border-radius:50%;border:2px solid transparent;border-top-color:#38bdf8;border-right-color:rgba(56,189,248,.25);animation:spin 7s linear infinite}
+.ring2{inset:14px;border-top-color:transparent;border-bottom-color:#0ea5e9;animation:spinr 11s linear infinite}
+.ring3{inset:28px;border:1px dashed rgba(125,211,252,.5);animation:spin 22s linear infinite}
+.core{position:absolute;inset:44px;border-radius:50%;background:radial-gradient(circle at 38% 34%,#f0f9ff,#7dd3fc 28%,#0284c7 58%,#082f49 82%);box-shadow:0 0 55px rgba(56,189,248,.85),inset 0 0 30px rgba(186,230,253,.7);animation:pulse 2.6s ease-in-out infinite}
+@keyframes spin{to{transform:rotate(360deg)}}@keyframes spinr{to{transform:rotate(-360deg)}}
+@keyframes pulse{50%{transform:scale(1.07);box-shadow:0 0 85px rgba(56,189,248,1),inset 0 0 38px rgba(224,242,254,.9)}}
+h1{margin:14px 0 2px;font-size:31px;letter-spacing:4px;text-shadow:0 0 22px rgba(56,189,248,.9)}
+.sub{color:#8fc7f5;font-size:13px;letter-spacing:1px}
+main{padding:8px 14px;max-width:760px;margin:0 auto}
+.card{background:linear-gradient(160deg,rgba(13,42,82,.88),rgba(3,14,32,.92));border:1px solid rgba(56,189,248,.38);border-radius:20px;padding:17px;margin:13px 0;box-shadow:0 12px 34px rgba(0,0,0,.5),inset 0 1px 0 rgba(186,230,253,.16);animation:up .55s ease both}
+@keyframes up{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+h2{margin:0 0 10px;font-size:15px;letter-spacing:2px;text-transform:uppercase;color:#7dd3fc}
+.big{font-size:30px;font-weight:800}.muted{color:#8fc7f5;font-size:13px;line-height:1.5}
+button{background:linear-gradient(180deg,#38bdf8,#0369a1);color:#fff;border:0;border-radius:13px;padding:12px 16px;font-size:15px;font-weight:600;margin:5px 3px;box-shadow:0 6px 18px rgba(2,132,199,.45);transition:transform .15s}
+button:active{transform:scale(.96)}button.ghost{background:rgba(14,60,110,.65);box-shadow:none;border:1px solid rgba(56,189,248,.4)}
+input,textarea{width:100%;background:rgba(2,16,36,.85);color:#fff;border:1px solid rgba(56,189,248,.45);border-radius:12px;padding:13px;margin:6px 0;font-size:16px;outline:none}
+input:focus,textarea:focus{border-color:#38bdf8;box-shadow:0 0 0 3px rgba(56,189,248,.22)}
+nav{position:fixed;left:10px;right:10px;bottom:12px;display:flex;gap:4px;background:rgba(3,15,34,.88);backdrop-filter:blur(14px);border:1px solid rgba(56,189,248,.35);border-radius:20px;padding:7px;z-index:5}
+nav button{flex:1;background:transparent;box-shadow:none;color:#8fc7f5;font-size:13px;padding:11px 2px;border-radius:14px}
+nav button.on{background:linear-gradient(180deg,#0ea5e9,#075985);color:#fff}
+.sec{display:none}.sec.on{display:block}
+.bar{height:13px;background:rgba(2,16,36,.9);border-radius:9px;overflow:hidden;border:1px solid rgba(56,189,248,.3)}
+.bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,#0369a1,#38bdf8,#bae6fd);transition:width .8s ease}
+.agent{display:flex;align-items:center;gap:11px;padding:10px 4px;border-bottom:1px solid rgba(56,189,248,.14)}
+.ava{width:42px;height:42px;border-radius:50%;display:grid;place-items:center;font-weight:800;background:radial-gradient(circle at 35% 30%,#bae6fd,#0284c7 65%,#082f49);box-shadow:0 0 16px rgba(56,189,248,.55);flex:none}
+.turno{background:rgba(2,18,40,.75);border-left:3px solid #0ea5e9;border-radius:12px;padding:11px 13px;margin:9px 0;animation:up .4s ease both;line-height:1.55}
+.turno.falando{border-left-color:#bae6fd;background:rgba(8,47,90,.95);box-shadow:0 0 22px rgba(56,189,248,.5)}
+.turno b{color:#7dd3fc}
+#ceu{position:fixed;inset:0;display:none;background:url(ceu.webp) center/cover no-repeat;z-index:20;animation:fade .5s ease}
+@keyframes fade{from{opacity:0}}
+.skybtn{position:absolute;top:18px;right:16px;background:rgba(3,20,44,.55);backdrop-filter:blur(8px);border:1px solid rgba(186,230,253,.5);border-radius:50%;width:46px;height:46px;font-size:20px;padding:0}
+.stat{display:flex;justify-content:space-between;padding:7px 0;border-bottom:1px solid rgba(56,189,248,.13)}
+label{display:block;padding:8px 0;font-size:16px}label input{width:auto;transform:scale(1.35);margin-right:10px}
+
+#splash{position:fixed;inset:0;z-index:50;background:#01040c url(core.webp) center/cover no-repeat;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;padding-bottom:70px;animation:splashOut .8s ease 2.2s forwards}
+#splash h1{font-size:34px}#splash .sub{color:#bae6fd}
+.loadbar{width:180px;height:5px;background:rgba(56,189,248,.25);border-radius:4px;margin-top:16px;overflow:hidden}
+.loadbar i{display:block;height:100%;width:0;background:#38bdf8;animation:load 2s ease forwards}
+@keyframes load{to{width:100%}}@keyframes splashOut{to{opacity:0;visibility:hidden}}
+.hero{height:190px;border-radius:20px;background:url(core.webp) center 38%/cover no-repeat;border:1px solid rgba(56,189,248,.45);box-shadow:0 14px 40px rgba(0,0,0,.55);margin:13px 0;position:relative;overflow:hidden}
+.hero span{position:absolute;left:16px;bottom:13px;font-weight:800;letter-spacing:2px;text-shadow:0 2px 14px #000}
+.banner{width:100%;border-radius:16px;border:1px solid rgba(56,189,248,.4);display:block}
+.chips{display:flex;gap:8px;flex-wrap:wrap}.chip{background:rgba(8,47,90,.8);border:1px solid rgba(56,189,248,.45);border-radius:999px;padding:7px 12px;font-size:13px}
+canvas{width:100%;height:110px}
+
+#toast{position:fixed;left:50%;bottom:112px;transform:translate(-50%,20px);background:rgba(4,30,60,.95);border:1px solid #38bdf8;color:#e0f2fe;padding:12px 18px;border-radius:999px;opacity:0;pointer-events:none;transition:.3s;z-index:30;font-weight:600;box-shadow:0 10px 30px rgba(0,0,0,.5)}
+#toast.show{opacity:1;transform:translate(-50%,0)}
+select{width:100%;background:rgba(2,16,36,.85);color:#fff;border:1px solid rgba(56,189,248,.45);border-radius:12px;padding:13px;margin:6px 0;font-size:16px}
+.item{background:rgba(2,18,40,.75);border:1px solid rgba(56,189,248,.22);border-radius:14px;padding:12px;margin:9px 0;line-height:1.55}
+.riskbar{height:12px;border-radius:8px;background:linear-gradient(90deg,#34d399,#fbbf24,#f87171);position:relative;margin:10px 0}
+.riskbar i{position:absolute;top:-4px;width:6px;height:20px;background:#fff;border-radius:3px;box-shadow:0 0 10px #fff;transition:left .6s}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+@media (orientation:landscape){main{max-width:1100px}.sec.on{display:grid;grid-template-columns:1fr 1fr;gap:14px;align-items:start}.hero{grid-column:1/-1}}
+
+.topbar{position:sticky;top:0;z-index:6;display:flex;align-items:center;gap:10px;padding:12px 14px;background:rgba(2,10,24,.92);backdrop-filter:blur(14px);border-bottom:1px solid rgba(56,189,248,.3)}
+.topbar b{letter-spacing:2px}.pill{border:1px solid rgba(56,189,248,.5);border-radius:999px;padding:6px 12px;font-size:13px;color:#bae6fd}
+.pill.on{background:linear-gradient(180deg,#0ea5e9,#075985);color:#fff}
+.rail{display:flex;gap:10px;overflow-x:auto;padding:12px 2px;scroll-snap-type:x mandatory}
+.rail::-webkit-scrollbar{display:none}
+.agentcard{flex:0 0 118px;scroll-snap-align:start;background:linear-gradient(165deg,rgba(13,42,82,.92),rgba(3,14,32,.95));border:1px solid rgba(56,189,248,.3);border-radius:18px;padding:13px;text-align:center;cursor:pointer;transition:.2s}
+.agentcard.sel{border-color:#38bdf8;box-shadow:0 0 24px rgba(56,189,248,.55)}
+.agentcard .ava{margin:0 auto 8px;width:52px;height:52px;font-size:20px}
+.status{font-size:11px;color:#34d399;font-weight:700}.status.idle{color:#8fc7f5}
+.chat{display:flex;flex-direction:column;gap:10px;min-height:300px}
+.bubble{max-width:88%;padding:12px 14px;border-radius:18px;line-height:1.55;animation:up .35s ease both}
+.bubble.agent{align-self:flex-start;background:rgba(8,38,78,.92);border:1px solid rgba(56,189,248,.35);border-bottom-left-radius:6px}
+.bubble.user{align-self:flex-end;background:linear-gradient(180deg,#0284c7,#075985);border-bottom-right-radius:6px}
+.bubble b{color:#7dd3fc}.bubble.user b{color:#e0f2fe}
+.composer{position:sticky;bottom:96px;display:flex;gap:8px;background:rgba(3,15,34,.94);border:1px solid rgba(56,189,248,.4);border-radius:18px;padding:8px;backdrop-filter:blur(12px)}
+.composer input{flex:1;margin:0;border:0;background:transparent}
+.composer button{margin:0;border-radius:13px}
+.strip{display:flex;gap:8px;overflow-x:auto;padding:4px 0}.strip::-webkit-scrollbar{display:none}
+.strip .chip{white-space:nowrap}
+.typing{display:inline-block;width:8px;height:8px;border-radius:50%;background:#38bdf8;animation:pulse 1s infinite}
+
+nav{display:none!important}
+.sec{display:block!important;margin-bottom:6px}
+body{padding-bottom:30px}
+.composer{bottom:14px}
+.secTitle{font-size:13px;letter-spacing:3px;color:#7dd3fc;text-transform:uppercase;margin:26px 4px 4px;display:flex;align-items:center;gap:12px}
+.secTitle:after{content:'';flex:1;height:1px;background:linear-gradient(90deg,rgba(56,189,248,.6),transparent)}
+
+/* ===== HUD paisagem: tela de jogo, sem rolagem de página ===== */
+html,body{height:100dvh;overflow:hidden}
+body{padding:0;display:flex;flex-direction:column}
+header{display:none}
+.topbar{flex:none;height:46px;padding:6px 14px}
+main{flex:1;min-height:0;width:100%;max-width:none;margin:0;padding:10px;display:grid;grid-template-columns:minmax(430px,1.15fr) minmax(340px,.85fr);gap:12px}
+.secTitle{display:none}
+.sec{display:none!important;min-height:0;overflow-y:auto;overflow-x:hidden;padding-right:4px;scrollbar-width:thin}
+.sec::-webkit-scrollbar{width:5px}.sec::-webkit-scrollbar-thumb{background:rgba(56,189,248,.5);border-radius:4px}
+#comando{display:flex!important;flex-direction:column;overflow:hidden}
+.sec.on{display:block!important}
+#comando.on{display:flex!important}
+#comando .card{flex:1;min-height:0;display:flex;flex-direction:column;margin:6px 0}
+.chat{flex:1;min-height:0;overflow-y:auto;padding-right:4px}
+.rail{flex:none;padding:6px 2px}
+.agentcard{flex-basis:104px;padding:9px}
+.agentcard .ava{width:40px;height:40px;font-size:17px;margin-bottom:5px}
+.composer{position:static;flex:none}
+.card{margin:0 0 10px;padding:13px;border-radius:16px}
+.hero,.banner{display:none}
+nav{display:flex!important;position:fixed;top:5px;right:110px;left:auto;bottom:auto;width:auto;background:transparent;border:0;backdrop-filter:none;padding:0;gap:3px;z-index:7}
+nav button{flex:none;padding:7px 10px;font-size:12px;background:rgba(8,47,90,.75);border:1px solid rgba(56,189,248,.35)}
+#toast{bottom:18px}
+input,textarea,select{padding:10px;font-size:15px}
+button{padding:10px 13px}
+@media (max-height:430px){.topbar{height:40px}.agentcard .muted{display:none}.strip{display:none}}
+
+/* ===== Referência Frota: esquerda agentes, centro conversa, direita painel/ferramentas ===== */
+main{grid-template-columns:228px minmax(360px,1fr) 322px;grid-template-rows:minmax(0,1fr)}
+#comando{display:contents!important}
+#statusStrip{display:none}
+#rail{grid-column:1;grid-row:1;display:flex;flex-direction:column;gap:5px;overflow-y:auto;overflow-x:hidden;padding:2px;min-height:0}
+.agentcard{flex:none;display:flex;align-items:center;gap:9px;text-align:left;padding:8px 10px;border-radius:13px}
+.agentcard .ava{margin:0;width:36px;height:36px;font-size:15px;flex:none}
+.agentcard b{font-size:14px;display:block}
+.agentcard .muted{font-size:11px}
+.agentcard .status{margin-left:auto;font-size:10px}
+#comando>.strip:nth-of-type(2){display:none}
+#comando>.card:nth-of-type(1){grid-column:2;grid-row:1;min-height:0;display:flex;flex-direction:column;margin:0}
+#comando>.composer{grid-column:2;grid-row:1;align-self:end;margin:0 2px 2px;z-index:3}
+#comando>.card:nth-of-type(1){padding-bottom:66px}
+#comando>.card:nth-of-type(2){grid-column:3;grid-row:1;overflow-y:auto;min-height:0;margin:0}
+main>.sec:not(#comando){grid-column:3;grid-row:1;z-index:2;background:rgba(1,6,18,.96);border-radius:16px}
+nav{right:auto;left:50%;transform:translateX(-50%);top:6px}
+.topbar .pill:nth-of-type(3){display:none}
+</style></head><body><div id="splash"><h1>SÓCIO OS</h1><div class="sub">INICIALIZANDO SISTEMAS</div><div class="loadbar"><i></i></div></div><div class="bg"></div><div class="grid"></div>
+<div id="lock" style="position:fixed;inset:0;z-index:60;background:#01040c url(core.webp) center/cover no-repeat;display:none;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:24px">
+<h1>SÓCIO OS</h1><div class="sub">ACESSO PRIVADO</div>
+<input id="pinInput" type="password" inputmode="numeric" placeholder="PIN" style="max-width:220px;text-align:center;font-size:22px;letter-spacing:6px">
+<button onclick="desbloquear()">Entrar</button><p class="muted" id="lockMsg"></p></div>
+<div id="ceu"><button class="ghost" onclick="ceu.style.display='none'" style="position:absolute;bottom:30px;left:18px;background:rgba(2,20,44,.55)">← voltar ao painel</button></div>
+<div class="topbar"><b>SÓCIO OS</b><span class="pill on">Frota</span><span class="pill">Equipe</span><span style="flex:1"></span><span class="pill" id="ttsPill">voz…</span></div>
+<header style="position:relative"><button class="skybtn" onclick="ceu.style.display='block'" title="céu">☁️</button>
+<div class="ringwrap"><div class="ring"></div><div class="ring ring2"></div><div class="ring ring3"></div><div class="core"></div></div>
+<h1>SÓCIO OS</h1><div class="sub">SISTEMA ONLINE • <span id="data"></span></div></header>
+<main>
+<div class="secTitle">Centro de Comando</div><section id="comando" class="sec on">
+<div class="strip" id="statusStrip"></div>
+<div class="rail" id="rail"></div>
+<div class="strip" style="padding:2px 0 10px">
+<button class="chip" onclick="ocasiao(3,'Fechar a primeira venda de site hoje')">💰 Vender site</button>
+<button class="chip" onclick="ocasiao(0,'Postar produto da vitrine Shopee com maior comissão')">🛍️ Shopee</button>
+<button class="chip" onclick="ocasiao(1,'Preparar o capítulo 3 da Casa Que Ninguém Entra')">🎬 Capítulo novo</button>
+<button class="chip" onclick="ocasiao(4,'Revisar caixa, fundo e alertas do Mercado Bitcoin')">📊 Revisar caixa</button>
+<button class="chip" onclick="ocasiao(9,'Organizar as missões e a rotina de hoje')">🗂️ Organizar dia</button>
+<button class="chip" onclick="reuniao();document.getElementById('ata').scrollIntoView({behavior:'smooth'})">🎙️ Reunião agora</button>
+</div>
+<div class="card"><h2 id="chatTitulo">Conversa</h2><div class="chat" id="chat"></div></div>
+<div class="composer"><input id="ordem" placeholder="Ordem para o agente…" onkeydown="if(event.key==='Enter')enviarOrdem()"><button onclick="enviarOrdem()">➤</button></div>
+<div class="card"><h2>Painel</h2>
+<div class="stat"><span>Conta</span><b>João • Sócio OS</b></div>
+<div class="stat"><span>Modo</span><b id="modoTxt">Normal</b></div>
+<div class="stat"><span>Tarefa atual</span><b>Primeira venda de site</b></div>
+<div class="stat"><span>Agendada</span><b>Resumo Gmail ~08:03</b></div>
+<button id="btnFrota" onclick="alternarFrota()">Pausar frota</button>
+<div class="stat"><span>Provedor do agente</span><b id="provTxt">Groq</b></div>
+<select id="provSel" onchange="salvarProvedor()"><option>Groq</option><option>Gemini</option><option>OpenRouter</option></select>
+<p class="muted">Chaves ficam guardadas com segurança fora do app. Execução real dos agentes acontece pelo Sócio, com fallback entre provedores.</p>
+<button class="ghost" onclick="definirPin()">Definir PIN de acesso</button><button class="ghost" onclick="alternarModo()">Configurar modo</button></div>
+</section>
+<div class="secTitle">Briefing ao vivo</div><section id="inicio" class="sec"><div class="hero"><span>CENTRO DE COMANDO</span></div>
+<div class="card"><h2>Briefing do dia</h2><div id="brief" class="muted">Lendo clima e mercado…</div><button onclick="vivo()">Atualizar ao vivo</button></div>
+<div class="card"><h2>Próxima ação</h2><p style="line-height:1.6;margin:0">Primeira venda de site: mandar a mensagem sem preço, com a demo, pra um negócio que tu conhece. Meta: fechar o Essencial de <b>R$ 497</b>.</p></div>
+<div class="card"><h2>Status do sistema</h2>
+<div class="stat"><span>Frota</span><b>10 agentes</b></div>
+<div class="stat"><span>Cérebros gratuitos</span><b>Groq • Gemini • OpenRouter</b></div>
+<div class="stat"><span>ClipVaulth</span><b>Mistério Animado</b></div>
+<div class="stat"><span>Resumo Gmail</span><b>todo dia ~08:03</b></div></div>
+</section>
+
+<div class="secTitle">Dinheiro</div><section id="dinheiro" class="sec"><img class="banner" src="fin.webp" alt="">
+<div class="card"><h2>Caixa</h2><div class="big" id="caixaTxt"></div><input id="caixa" type="number" inputmode="decimal" placeholder="Caixa atual (R$)"><button onclick="salvar('caixa',caixa.value)">Salvar caixa</button></div>
+<div class="card"><h2>Lançamentos do caixa</h2><input id="lancValor" type="number" inputmode="decimal" placeholder="Valor (R$) — negativo pra saída"><input id="lancDesc" placeholder="Descrição (ex.: venda de site, luvas)">
+<button onclick="addLancamento()">Registrar lançamento</button><div id="lancamentos"></div></div>
+<div class="card"><h2>Fundo dropshipping</h2><p id="fundoTxt" style="margin:4px 0"></p><div class="bar"><i id="fundoBar"></i></div><input id="fundo" type="number" inputmode="decimal" placeholder="Guardado no fundo (R$)"><button onclick="salvar('fundo',fundo.value)">Salvar fundo</button><p class="muted">Meta R$ 2.000–3.000, separado do caixa, com regra de parada.</p></div>
+<div class="card"><h2>Evolução do fundo</h2><canvas id="grafico" width="640" height="220"></canvas><p class="muted">Cada vez que tu salva o fundo, um ponto entra no gráfico.</p></div><div class="card"><h2>Venda de sites</h2><div class="stat"><span>Essencial — 1 página</span><b>R$ 497</b></div><div class="stat"><span>Profissional — até 5 páginas</span><b>R$ 997</b></div><p class="muted">50% no Pix pra começar. Só o site: sem domínio, sem integração, sem manutenção.</p></div>
+<div class="card"><h2>Calculadora de margem</h2><input id="preco" type="number" inputmode="decimal" placeholder="Preço de venda (R$)"><input id="custo" type="number" inputmode="decimal" placeholder="Custo + frete + anúncio (R$)"><button onclick="margem()">Calcular</button><p id="margemTxt"></p></div>
+</section>
+
+<div class="secTitle">Negócios</div><section id="negocios" class="sec">
+<div class="card"><h2>Prospectos de sites</h2><input id="prosNome" placeholder="Nome do negócio"><input id="prosSeg" placeholder="Segmento (barbearia, salão, loja…)">
+<select id="prosEtapa"><option>Novo</option><option>Demo preparada</option><option>Demo enviada</option><option>Conversando</option><option>Proposta enviada</option><option>Entrada recebida</option><option>Em produção</option><option>Entregue</option><option>Pago</option><option>Perdido</option></select>
+<button onclick="addProspecto()">Adicionar prospecto</button><div id="prospectos"></div></div>
+<div class="card"><h2>Mensagem de abordagem</h2><p class="muted">Elogio + observação + demo. Preço só depois do interesse.</p>
+<input id="msgNome" placeholder="Nome da pessoa/negócio"><input id="msgElogio" placeholder="Elogio específico (ex.: o corte degradê de vocês)">
+<button onclick="gerarMensagem()">Gerar mensagem</button><textarea id="msgTxt" rows="6" placeholder="A mensagem aparece aqui, editável"></textarea>
+<button class="ghost" onclick="copiar('msgTxt')">Copiar mensagem</button></div>
+<div class="card"><h2>Shopee Afiliados</h2><p class="muted">Conta certa: <b>mvo_vhb5nn</b> • reconferir preço e comissão antes de postar.</p>
+<div class="item"><b>Macaquinho alfaiataria</b> — comissão registrada 27%<br><span class="muted">Conferir nome certo do produto pra evitar devolução.</span></div>
+<div class="item"><b>Vestido plus size tomara que caia</b> — 25% • na vitrine</div>
+<div class="item"><b>Vestido midi CAMILLE</b> — 23% • na vitrine</div>
+<input id="shopPreco" type="number" inputmode="decimal" placeholder="Preço do produto (R$)"><input id="shopPct" type="number" inputmode="decimal" placeholder="Comissão (%)">
+<button onclick="comissao()">Calcular comissão</button><p id="shopTxt"></p></div>
+</section>
+<div class="secTitle">Frota e Reunião</div><section id="frota" class="sec">
+<img class="banner" src="agents.webp" alt=""><div class="card"><h2>Frota de agentes</h2><div id="agentes"></div></div>
+<div class="card"><h2>Sala de reunião</h2><input id="pauta" placeholder="Pauta: ex. fechar a primeira venda de site">
+<button onclick="reuniao()">Gerar ata</button><button onclick="ouvir()">🔊 Ouvir reunião</button><button class="ghost" onclick="parar()">Parar voz</button>
+<div id="ata"></div><button class="ghost" onclick="copiarAta()">Copiar ata</button><h2 style="margin-top:16px">Atas anteriores</h2><div id="atasHist" class="muted"></div></div>
+</section>
+
+<div class="secTitle">Painel e Extras</div><section id="extras" class="sec">
+<div class="card"><h2>Missões e XP</h2><p id="xpTxt" style="margin:4px 0"></p><div class="bar"><i id="xpBar"></i></div><div id="missoes"></div><button onclick="ganharXp()">Missão extra (+20 XP)</button></div>
+<div class="card"><h2>Rotina de hoje</h2><label><input type="checkbox" id="agua" onchange="rotina()">Água</label><label><input type="checkbox" id="treino" onchange="rotina()">Treino</label><label><input type="checkbox" id="sono" onchange="rotina()">Sono</label></div>
+<div class="card"><h2>Scanner de golpe</h2><textarea id="golpe" rows="4" placeholder="Cola aqui a mensagem suspeita"></textarea><button onclick="scanner()">Analisar risco</button><p id="golpeTxt" class="muted"></p></div>
+<div class="card"><h2>Diário de decisões</h2><textarea id="decisao" rows="3" placeholder="Decisão de hoje…"></textarea><button onclick="salvarDecisao()">Registrar</button><div id="decisoes" class="muted"></div></div>
+<div class="card"><h2>ClipVaulth Studio</h2><p style="line-height:1.6;margin:0">Mistério Animado — A Casa Que Ninguém Entra.<br>Capítulos 1 e 2 no ar. Próximo: capítulo 3, com diálogo, cortes rápidos e texto frase a frase.</p><div class="chips" style="margin-top:10px"><span class="chip">Instagram @cliipvaulth</span><span class="chip">TikTok @clipvaulth8</span><span class="chip">seg • qua • sex 19h</span></div></div>
+<div class="card"><h2>Contas conectadas</h2><div class="chips"><span class="chip">Instagram</span><span class="chip">TikTok</span><span class="chip">WhatsApp</span><span class="chip">Gmail</span><span class="chip">Spotify</span><span class="chip">GitHub</span><span class="chip">Kiwify</span><span class="chip">Shopee</span></div><p class="muted">Execução das contas acontece pelo Sócio no chat, com tua aprovação.</p></div>
+<div class="card"><h2>Dados do app</h2><button onclick="exportar()">Exportar dados</button><button class="ghost" onclick="if(confirm('Apagar todos os dados salvos neste aparelho?')){localStorage.clear();pintar();alert('Dados apagados.')}">Apagar dados</button></div>
+<div class="card"><h2>Me surpreende</h2><button onclick="surpreende()">✨ Sortear ideia</button><p id="surpresa" style="line-height:1.6"></p></div>
+</section>
+</main>
+<div id="toast"></div><nav><button class="on" onclick="aba('comando',this)">Comando</button><button onclick="aba('inicio',this)">Briefing</button><button onclick="aba('dinheiro',this)">Dinheiro</button><button onclick="aba('negocios',this)">Negócios</button><button onclick="aba('frota',this)">Frota</button><button onclick="aba('extras',this)">Painel</button></nav>
+<script>
+const $=id=>document.getElementById(id),ls=localStorage;
+$('data').textContent=new Date().toLocaleDateString('pt-BR',{weekday:'long',day:'numeric',month:'long'}).toUpperCase();
+function aba(id,b){document.querySelectorAll('.sec').forEach(s=>s.classList.remove('on'));$(id).classList.add('on');document.querySelectorAll('nav button').forEach(x=>x.classList.remove('on'));b.classList.add('on');window.scrollTo({top:0,behavior:'smooth'})}
+const AG=[['Marketing','vendas e divulgação'],['Roteiro','histórias e capítulos'],['Imagem/Vídeo','só quando precisa'],['Loja','produtos e ofertas'],['Cripto/Finanças','caixa e mercado'],['Pesquisa','dados e comparações'],['Atendimento','mensagens e clientes'],['Ideias','novos projetos'],['Música','playlists e clima'],['Organizador','agenda e rotina']];
+$('agentes').innerHTML=AG.map(a=>'<div class="agent"><div class="ava">'+a[0][0]+'</div><div><b>'+a[0]+'</b><div class="muted">'+a[1]+'</div></div></div>').join('');
+const fmt=v=>'R$ '+Number(v||0).toLocaleString('pt-BR',{minimumFractionDigits:2,maximumFractionDigits:2});
+function pintar(){
+ $('caixaTxt').textContent=fmt(ls.caixa||585);
+ const f=+ls.fundo||0;$('fundoTxt').innerHTML='<b>'+fmt(f)+'</b> de R$ 2.000 ('+Math.min(100,Math.round(f/20))+'%)';
+ $('fundoBar').style.width=Math.min(100,f/20)+'%';
+ const xp=+ls.xp||0;$('xpTxt').innerHTML='<b>'+xp+' XP</b> • Nível '+(1+Math.floor(xp/100));
+ $('xpBar').style.width=(xp%100)+'%';
+ ['agua','treino','sono'].forEach(k=>$(k).checked=ls['rot_'+k+'_'+new Date().toDateString()]==1);
+ desenharGrafico();
+ $('decisoes').innerHTML=(JSON.parse(ls.decisoes||'[]')).slice(-5).reverse().map(d=>'• '+d).join('<br>');
+}
+function salvar(k,v){if(v!==''&&v!=null){ls[k]=v;if(k==='fundo'){const hist=JSON.parse(ls.fundoHist||'[]');hist.push(+v);ls.fundoHist=JSON.stringify(hist.slice(-14))}}pintar()}
+function desenharGrafico(){const cv=$('grafico');if(!cv)return;const ctx=cv.getContext('2d');const hist=JSON.parse(ls.fundoHist||'[]');ctx.clearRect(0,0,640,220);
+ ctx.strokeStyle='rgba(56,189,248,.25)';for(let i=1;i<4;i++){ctx.beginPath();ctx.moveTo(0,i*55);ctx.lineTo(640,i*55);ctx.stroke()}
+ if(hist.length<2){ctx.fillStyle='#8fc7f5';ctx.font='24px system-ui';ctx.fillText('Salva o fundo algumas vezes pra ver a linha subir.',20,115);return}
+ const max=Math.max(...hist,2000);ctx.beginPath();hist.forEach((v,i)=>{const x=20+i*(600/(hist.length-1)),y=200-(v/max)*175;i?ctx.lineTo(x,y):ctx.moveTo(x,y)});
+ ctx.strokeStyle='#38bdf8';ctx.lineWidth=5;ctx.shadowColor='#38bdf8';ctx.shadowBlur=14;ctx.stroke();
+ hist.forEach((v,i)=>{const x=20+i*(600/(hist.length-1)),y=200-(v/max)*175;ctx.beginPath();ctx.arc(x,y,7,0,7);ctx.fillStyle='#bae6fd';ctx.fill()})}
+function exportar(){const dados={caixa:ls.caixa,fundo:ls.fundo,xp:ls.xp,decisoes:JSON.parse(ls.decisoes||'[]'),exportadoEm:new Date().toISOString()};
+ const a=document.createElement('a');a.href='data:application/json;charset=utf-8,'+encodeURIComponent(JSON.stringify(dados,null,2));a.download='socio-os-dados.json';a.click()}
+function margem(){const p=+$('preco').value,c=+$('custo').value;$('margemTxt').innerHTML=p?('Lucro <b>'+fmt(p-c)+'</b> • margem <b>'+((p-c)/p*100).toFixed(1)+'%</b>'):'Preenche preço e custo, chefe.'}
+function ganharXp(){ls.xp=(+ls.xp||0)+20;pintar()}
+function rotina(){['agua','treino','sono'].forEach(k=>ls['rot_'+k+'_'+new Date().toDateString()]=$(k).checked?1:0)}
+function salvarDecisao(){const t=$('decisao').value.trim();if(!t)return;const a=JSON.parse(ls.decisoes||'[]');a.push(t);ls.decisoes=JSON.stringify(a);$('decisao').value='';pintar()}
+function scanner(){const t=$('golpe').value.toLowerCase();let s=0;const sinais=[];[['pix',18],['urgente',14],['código',20],['senha',20],['prêmio',16],['bloqueada',14],['taxa',12],['clique',10],['link',8]].forEach(w=>{if(t.includes(w[0])){s+=w[1];sinais.push(w[0])}});
+ $('golpeTxt').innerHTML='Risco <b>'+(s>=50?'ALTO':s>=20?'MÉDIO':'BAIXO')+' ('+Math.min(100,s)+'/100)</b>'+(sinais.length?' — sinais: '+sinais.join(', '):'')+'. Triagem por regras, não é garantia. Nunca passe código nem pague taxa pra liberar prêmio.'}
+function surpreende(){const i=['Manda a demo pra um negócio que tu conhece ainda hoje, sem falar preço.','Posta o produto de maior comissão da tua vitrine Shopee.','Estuda uma aula do Fórmula do Dólar e anota três ideias no diário.','Toca na nuvenzinha, olha o céu azul e lembra por que começou.','Revisa o fundo: quanto falta pra primeira meta de R$ 500?'];$('surpresa').textContent=i[Math.floor(Math.random()*i.length)]}
+let turnos=[];
+function reuniao(){
+ const p=$('pauta').value.trim()||'fechar a primeira venda de site';
+ turnos=[
+  ['Sócio','Reunião aberta, senhor. Pauta de hoje: '+p+'. Quero plano curto e executável.'],
+  ['Marketing','A abordagem é elogio, observação e demo antes de qualquer preço. Preço frio espanta cliente.'],
+  ['Loja','Pacote Essencial de 497 reais, metade no Pix pra começar. Só o site, sem domínio nem integração.'],
+  ['Cripto/Finanças','O dinheiro da venda vai pro fundo separado. Caixa principal intocado, regra de parada valendo.'],
+  ['Organizador','Decisão registrada: executar hoje e revisar o resultado amanhã no briefing.'],
+  ['Sócio','Ata fechada. Agora é contigo, patrão: manda a primeira mensagem.']];
+ $('ata').innerHTML=turnos.map((t,i)=>'<div class="turno" id="turno'+i+'"><b>'+t[0]+':</b> '+t[1]+'<br><button class="ghost" onclick="ouvirTurno('+i+')">🔊 Ouvir este turno</button></div>').join('');
+}
+function parar(){speechSynthesis.cancel();document.querySelectorAll('.turno').forEach(t=>t.classList.remove('falando'))}
+function ouvir(){
+ if(!turnos.length)reuniao();
+ parar();
+ const vozes=speechSynthesis.getVoices().filter(v=>v.lang&&v.lang.toLowerCase().startsWith('pt'));
+ turnos.forEach((t,i)=>{
+  const u=new SpeechSynthesisUtterance(t[0]+'. '+t[1]);
+  u.lang='pt-BR';u.rate=0.98;u.pitch=0.85+(i%4)*0.14;
+  if(vozes.length)u.voice=vozes[i%vozes.length];
+  u.onstart=()=>{document.querySelectorAll('.turno').forEach(x=>x.classList.remove('falando'));const el=$('turno'+i);if(el){el.classList.add('falando');el.scrollIntoView({behavior:'smooth',block:'center'})}};
+  u.onend=()=>{const el=$('turno'+i);if(el)el.classList.remove('falando')};
+  speechSynthesis.speak(u);
+ });
+}
+if('speechSynthesis' in window)speechSynthesis.getVoices();
+async function vivo(){
+ try{
+  const w=await(await fetch('https://api.open-meteo.com/v1/forecast?latitude=-16.82&longitude=-49.25&current=temperature_2m,weather_code&timezone=America%2FSao_Paulo')).json();
+  const c=await(await fetch('https://api.coingecko.com/api/v3/simple/price?ids=bitcoin,ethereum&vs_currencies=brl&include_24hr_change=true')).json();
+  const hora=new Date().toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit'});
+  $('brief').innerHTML='Aparecida de Goiânia/Goiânia: <b style="color:#fff">'+w.current.temperature_2m+'°C</b><br>BTC <b style="color:#fff">'+fmt(c.bitcoin.brl)+'</b> ('+c.bitcoin.brl_24h_change.toFixed(1)+'% em 24h)<br>ETH <b style="color:#fff">'+fmt(c.ethereum.brl)+'</b> ('+c.ethereum.brl_24h_change.toFixed(1)+'% em 24h)<br>Leitura das '+hora+', fontes públicas.';ls.briefCache=$('brief').innerHTML;
+ }catch(e){const cache=ls.briefCache;$('brief').innerHTML=cache?(cache+'<br><span style="color:#fbbf24">Sem internet agora — mostrando a última leitura salva.</span>'):'Sem leitura ao vivo agora — confere a internet e toca em atualizar.'}
+}
+
+function toast(m){const t=$('toast');t.textContent=m;t.classList.add('show');setTimeout(()=>t.classList.remove('show'),2500)}
+function copiar(id){const el=$(id);el.select();document.execCommand('copy');toast('Copiado!')}
+function copiarAta(){if(!turnos.length){toast('Gera a ata primeiro');return}
+ const txt=turnos.map(t=>t[0]+': '+t[1]).join('\n');
+ const ta=document.createElement('textarea');ta.value=txt;document.body.appendChild(ta);ta.select();document.execCommand('copy');ta.remove();toast('Ata copiada!')}
+function addProspecto(){const n=$('prosNome').value.trim();if(!n){toast('Escreve o nome do negócio');return}
+ const a=JSON.parse(ls.prospectos||'[]');a.unshift({nome:n,seg:$('prosSeg').value.trim(),etapa:$('prosEtapa').value,data:new Date().toLocaleDateString('pt-BR')});
+ ls.prospectos=JSON.stringify(a);$('prosNome').value='';$('prosSeg').value='';pintar();toast('Prospecto salvo')}
+function gerarMensagem(){const n=$('msgNome').value.trim()||'tudo bem';const e=$('msgElogio').value.trim()||'o trabalho de vocês';
+ $('msgTxt').value='Oi, '+n+'! Vi '+e+' e achei muito bem feito. Reparei que vocês ainda não têm um site próprio pra mostrar serviços e preços — montei um exemplo rapidinho pra você ver como ficaria. Posso te mandar pra dar uma olhada, sem compromisso?'}
+function comissao(){const p=+$('shopPreco').value,pct=+$('shopPct').value;$('shopTxt').innerHTML=(p&&pct)?('Comissão estimada: <b>'+fmt(p*pct/100)+'</b> por venda'):'Preenche preço e comissão.'}
+function addLancamento(){const v=+$('lancValor').value;if(!v){toast('Escreve o valor');return}
+ const a=JSON.parse(ls.lancamentos||'[]');a.unshift({valor:v,desc:$('lancDesc').value.trim()||'lançamento',data:new Date().toLocaleDateString('pt-BR')});
+ ls.lancamentos=JSON.stringify(a.slice(0,30));ls.caixa=(+ls.caixa||585)+v;$('lancValor').value='';$('lancDesc').value='';pintar();toast('Lançamento registrado')}
+const MISSOES=['Mandar a demo pra 1 negócio','Postar 1 produto da vitrine Shopee','Estudar 1 aula do Fórmula do Dólar','Registrar o caixa do dia'];
+function pintarMissoes(){const hoje=new Date().toDateString();const feitas=JSON.parse(ls['missoes_'+hoje]||'[]');
+ $('missoes').innerHTML=MISSOES.map((m,i)=>'<label><input type="checkbox" '+(feitas.includes(i)?'checked disabled':'')+' onchange="missaoFeita('+i+')">'+m+' <span class="muted">+20 XP</span></label>').join('')}
+function missaoFeita(i){const hoje=new Date().toDateString();const feitas=JSON.parse(ls['missoes_'+hoje]||'[]');
+ if(!feitas.includes(i)){feitas.push(i);ls['missoes_'+hoje]=JSON.stringify(feitas);ls.xp=(+ls.xp||0)+20;toast('Missão cumprida! +20 XP')}pintar()}
+const _pintar=pintar;pintar=function(){_pintar();pintarMissoes();
+ $('prospectos').innerHTML=(JSON.parse(ls.prospectos||'[]')).map(x=>'<div class="item"><b>'+x.nome+'</b> '+(x.seg?'• '+x.seg:'')+'<br><span class="muted">'+x.etapa+' • desde '+x.data+'</span></div>').join('')||'<p class="muted">Nenhum prospecto ainda. Adiciona o primeiro negócio que tu conhece.</p>';
+ $('lancamentos').innerHTML=(JSON.parse(ls.lancamentos||'[]')).slice(0,6).map(l=>'<div class="stat"><span>'+l.desc+' <span class="muted">'+l.data+'</span></span><b style="color:'+(l.valor>=0?'#34d399':'#f87171')+'">'+fmt(l.valor)+'</b></div>').join('');
+ $('atasHist').innerHTML=(JSON.parse(ls.atas||'[]')).slice(0,5).map(a=>'<div class="item"><b>'+a.pauta+'</b><br><span class="muted">'+a.data+'</span></div>').join('')||'Nenhuma ata salva ainda.'};
+const _reuniao=reuniao;reuniao=function(){_reuniao();
+ const a=JSON.parse(ls.atas||'[]');a.unshift({pauta:$('pauta').value.trim()||'reunião',data:new Date().toLocaleString('pt-BR')});
+ ls.atas=JSON.stringify(a.slice(0,10));pintar();toast('Ata gerada e salva')};
+
+/* ===== Comando (referência Frota) + voz nativa ===== */
+let agenteSel=0;
+const RESP={
+ 'Marketing':'Plano: elogio específico, observação e demo antes de preço. Eu preparo a mensagem, tu manda.',
+ 'Roteiro':'Capítulo 3 estruturado: gancho nos 2 primeiros segundos, diálogo, virada e suspense final.',
+ 'Imagem/Vídeo':'Só me acorda quando for gerar de verdade — sou o agente mais caro da frota.',
+ 'Loja':'Pacote Essencial 497, metade no Pix. Prospecto novo entra no CRM da aba Negócios.',
+ 'Cripto/Finanças':'Caixa protegido, fundo separado. Lembra dos R$ 46,80 em reais no Mercado Bitcoin antes do dia 20.',
+ 'Pesquisa':'Posso comparar opções com números antes de qualquer gasto, senhor.',
+ 'Atendimento':'Respostas ERRO, IA e COMEÇO prontas pra copiar. Envio real é contigo ou com o Sócio no chat.',
+ 'Ideias':'Ideia do dia: demo de site pra um negócio que tu já frequenta.',
+ 'Música':'Spotify conectado pelo Sócio no chat. Aqui eu organizo as ideias de playlist.',
+ 'Organizador':'Resumo do Gmail todo dia por volta das 08:03 e missões do dia na aba Painel.'};
+function pintarRail(){
+ $('rail').innerHTML=AG.map((a,i)=>'<div class="agentcard'+(i===agenteSel?' sel':'')+'" onclick="selAgente('+i+')"><div class="ava">'+a[0][0]+'</div><b>'+a[0]+'</b><div class="muted">'+a[1]+'</div><div class="status'+(i===2?' idle':'')+'">'+(i===2?'Dormindo':'Trabalhando')+'</div></div>').join('');
+ $('chatTitulo').textContent='Conversa • '+AG[agenteSel][0];
+ $('statusStrip').innerHTML='<span class="chip">Frota 10 agentes</span><span class="chip">Caixa '+fmt(ls.caixa||585)+'</span><span class="chip">Fundo '+fmt(ls.fundo||0)+'</span><span class="chip">XP '+(+ls.xp||0)+'</span>';
+}
+function bolha(quem,texto,classe){const d=document.createElement('div');d.className='bubble '+classe;d.innerHTML='<b>'+quem+'</b><br>'+texto;$('chat').appendChild(d);d.scrollIntoView({behavior:'smooth',block:'end'});return d}
+function selAgente(i){agenteSel=i;pintarRail();bolha(AG[i][0],'Pronto. Manda tua ordem que eu respondo de verdade, via backend.','agent')}
+let frotaPausada=ls.frotaPausada==1;
+function alternarFrota(){frotaPausada=!frotaPausada;ls.frotaPausada=frotaPausada?1:0;
+ $('btnFrota').textContent=frotaPausada?'Ativar frota':'Pausar frota';
+ toast(frotaPausada?'Frota pausada':'Frota ativada')}
+function salvarProvedor(){const provs=JSON.parse(ls.provedores||'{}');provs[AG[agenteSel][0]]=$('provSel').value;
+ ls.provedores=JSON.stringify(provs);$('provTxt').textContent=$('provSel').value;toast('Provedor salvo para '+AG[agenteSel][0])}
+function definirPin(){const pin=prompt('Cria um PIN numérico de 4 a 8 dígitos:');
+ if(pin&&/^\d{4,8}$/.test(pin)){ls.pin=pin;toast('PIN definido. Vale na próxima abertura.')}
+ else if(pin)toast('PIN inválido: usa 4 a 8 números')}
+function desbloquear(){if($('pinInput').value===ls.pin){$('lock').style.display='none'}
+ else{$('lockMsg').textContent='PIN incorreto.'}}
+if(ls.pin)$('lock').style.display='flex';
+function salvarChat(quem,texto,classe){const a=JSON.parse(ls.chatHist||'[]');a.push({quem,texto,classe});ls.chatHist=JSON.stringify(a.slice(-60))}
+const _bolha=bolha;bolha=function(quem,texto,classe){salvarChat(quem,texto.replace(/<[^>]*>/g,''),classe);return _bolha(quem,texto,classe)};
+const BACKEND='https://socio-os.joaovictordosanjos824.workers.dev';
+const SLUG={'Marketing':'marketing','Roteiro':'marketing','Imagem/Vídeo':'marketing','Loja':'loja','Cripto/Finanças':'cripto-financas','Pesquisa':'organizador','Atendimento':'loja','Ideias':'marketing','Música':'organizador','Organizador':'organizador'};
+async function perguntarIA(agenteNome,texto,dig){
+ const hist=JSON.parse(ls.chatHist||'[]').slice(-12).map(m=>({role:m.classe==='user'?'user':'assistant',content:m.texto}));
+ try{
+  const r=await fetch(BACKEND+'/chat',{method:'POST',headers:{'content-type':'application/json'},
+   body:JSON.stringify({agent:SLUG[agenteNome]||'socio',messages:[...hist,{role:'user',content:texto}]})});
+  const d=await r.json().catch(()=>({}));
+  if(!r.ok||!d.reply)throw new Error(d.error||('HTTP '+r.status));
+  dig.innerHTML='<b>'+agenteNome+'</b> <span class="muted">IA real · '+d.provider+' · '+d.model+'</span><br>'+d.reply.replace(/</g,'&lt;');
+  salvarChat(agenteNome,d.reply+' [IA real · '+d.provider+' · '+d.model+']','agent');
+ }catch(e){
+  dig.innerHTML='<b>'+agenteNome+'</b><br>⚠️ Não consegui resposta da IA agora: '+e.message+'. Tenta de novo em instantes.';
+ }
+ dig.scrollIntoView({behavior:'smooth',block:'end'});
+}
+function enviarOrdem(){const t=$('ordem').value.trim();if(!t)return;
+ if(frotaPausada){toast('Frota pausada — ativa no Painel');return}$('ordem').value='';
+ bolha('João',t,'user');
+ const dig=_bolha(AG[agenteSel][0],'<span class="typing"></span> pensando…','agent');
+ perguntarIA(AG[agenteSel][0],t,dig)}
+let ultimoTexto='';
+function falarTexto(quem){const txt=RESP[quem]||'';ultimoTexto=txt;
+ if(window.AndroidTTS&&AndroidTTS.isReady()){AndroidTTS.speakTurn(0,quem,quem+'. '+txt,1.0,0.98)}
+ else toast('Voz nativa ainda inicializando…')}
+function ocasiao(i,ordem){agenteSel=i;pintarRail();bolha('João',ordem,'user');
+ const dig=_bolha(AG[i][0],'<span class="typing"></span> pensando…','agent');
+ perguntarIA(AG[i][0],ordem,dig)}
+function alternarModo(){const m=$('modoTxt');m.textContent=m.textContent==='Normal'?'Economia':'Normal';toast('Modo '+m.textContent)}
+window.__voltar=function(){if($('ceu').style.display==='block'){$('ceu').style.display='none';return true}return false};
+/* voz nativa: substitui speechSynthesis */
+let falando=false,turnoAtual=-1;
+window.onTtsState=function(ok){$('ttsPill').textContent=ok?'voz pronta':'voz indisponível'};
+function enviarTurno(i){if(!falando)return;
+ if(i>=turnos.length){falando=false;toast('Reunião encerrada');return}
+ turnoAtual=i;const t=turnos[i];
+ AndroidTTS.speakTurn(i,t[0],t[0]+'. '+t[1],0.88+(i%4)*0.11,0.97)}
+window.onTtsTurnStart=function(i){document.querySelectorAll('.turno').forEach(x=>x.classList.remove('falando'));
+ const el=$('turno'+i);if(el){el.classList.add('falando');el.scrollIntoView({behavior:'smooth',block:'center'})}};
+window.onTtsTurnDone=function(i){const el=$('turno'+i);if(el)el.classList.remove('falando');
+ if(falando&&i===turnoAtual)enviarTurno(i+1)};
+window.onTtsTurnError=function(i){const el=$('turno'+i);if(el)el.classList.remove('falando');
+ if(falando&&i===turnoAtual)enviarTurno(i+1)};
+function ouvirTurno(i){if(!window.AndroidTTS||!AndroidTTS.isReady()){toast('Voz ainda inicializando');return}
+ falando=false;AndroidTTS.stop();const t=turnos[i];
+ setTimeout(()=>AndroidTTS.speakTurn(i,t[0],t[0]+'. '+t[1],0.88+(i%4)*0.11,0.97),200)}
+ouvir=function(){if(!turnos.length)reuniao();
+ if(!window.AndroidTTS){toast('Áudio só no app instalado');return}
+ if(!AndroidTTS.isReady()){toast('Voz do Android ainda inicializando — tenta em 2 segundos');return}
+ AndroidTTS.stop();falando=true;setTimeout(()=>enviarTurno(0),250)};
+parar=function(){falando=false;turnoAtual=-1;
+ document.querySelectorAll('.turno').forEach(t=>t.classList.remove('falando'));
+ if(window.AndroidTTS)AndroidTTS.stop()};
+pintarRail();
+(function(){const hist=JSON.parse(ls.chatHist||'[]');
+ if(hist.length){hist.slice(-12).forEach(m=>_bolha(m.quem,m.texto,m.classe))}
+ else _bolha('Sócio','Centro de comando online, senhor. Escolhe um agente no trilho ou manda uma ordem aqui embaixo. A reunião com voz fica mais abaixo, na Frota.','agent');
+ if(frotaPausada)$('btnFrota').textContent='Ativar frota';
+ const provs=JSON.parse(ls.provedores||'{}');const atual=provs[AG[agenteSel][0]]||'Groq';
+ $('provSel').value=atual;$('provTxt').textContent=atual})();
+pintar();desenharGrafico();vivo();
+</script></body></html>
