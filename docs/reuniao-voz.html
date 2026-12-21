@@ -1,0 +1,37 @@
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Sócio OS — Reunião de Voz</title>
+<style>body{margin:0;background:#000;color:#e8f2ff;font-family:system-ui;padding:16px}h1{font-size:20px;color:#4da3ff}.grid{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin:14px 0}.ag{background:#0a1626;border:2px solid #123;border-radius:14px;padding:10px 4px;text-align:center;font-size:12px;opacity:.55;transition:.3s}.ag.on{opacity:1;border-color:#4da3ff;box-shadow:0 0 18px #4da3ff88;transform:scale(1.06)}.av{font-size:26px}#log{background:#050d18;border:1px solid #123;border-radius:14px;padding:12px;min-height:180px;white-space:pre-wrap;font-size:14px;line-height:1.5}button{background:#0a3d91;color:#fff;border:0;border-radius:999px;padding:16px 22px;font-size:16px;margin:12px 6px 0 0}button:disabled{opacity:.4}#mic{background:#b00020}input{width:100%;box-sizing:border-box;padding:14px;border-radius:12px;border:1px solid #245;background:#050d18;color:#fff;margin-top:12px}</style></head>
+<body><h1>🎙️ Sócio OS — Reunião de Voz</h1><div class="grid" id="grid"></div>
+<div id="log">Toque no microfone e fale o assunto, patrão. Os agentes respondem falando, um de cada vez.</div>
+<button id="mic">🎤 Falar</button><button id="stop" disabled>⏹ Parar</button>
+<input id="txt" placeholder="Sem microfone? Digite o assunto e aperte Enter">
+<script>
+const BACK='https://socio-os.joaovictordosanjos824.workers.dev';
+const AG=[['socio','Sócio','🧠',0.9],['marketing','Marketing','📣',1.1],['roteiro','Roteiro','🎬',1.0],['loja','Loja','🛒',0.8],['organizador','Organizador','🗂️',0.95]];
+const grid=document.getElementById('grid'),log=document.getElementById('log');
+AG.forEach(a=>{const d=document.createElement('div');d.className='ag';d.id='ag-'+a[0];d.innerHTML='<div class="av">'+a[2]+'</div>'+a[1];grid.appendChild(d)});
+let running=false;
+function say(text,pitch){return new Promise(res=>{const u=new SpeechSynthesisUtterance(text);u.lang='pt-BR';u.pitch=pitch;u.rate=1.05;const v=speechSynthesis.getVoices().filter(v=>v.lang.startsWith('pt'));if(v.length)u.voice=v[Math.floor(Math.random()*v.length)];u.onend=res;u.onerror=res;speechSynthesis.speak(u)})}
+async function meeting(topic){if(running)return;running=true;document.getElementById('stop').disabled=false;
+log.textContent='🎙️ Assunto: '+topic+'\n';const hist=[{role:'user',content:'Reunião. Assunto: '+topic}];
+for(const [id,name,ico,pitch] of AG){if(!running)break;
+document.querySelectorAll('.ag').forEach(e=>e.classList.remove('on'));document.getElementById('ag-'+id).classList.add('on');
+log.textContent+='\n'+ico+' '+name+' pensando...';
+try{const r=await fetch(BACK+'/chat',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({agent:id,messages:hist})});
+const d=await r.json();const reply=d.reply||'(sem resposta)';
+log.textContent=log.textContent.replace(name+' pensando...',name+': '+reply);
+hist.push({role:'assistant',content:name+': '+reply});
+await say(reply,pitch);}catch(e){log.textContent+='\n⚠️ '+name+' falhou: '+e.message}}
+document.querySelectorAll('.ag').forEach(e=>e.classList.remove('on'));
+log.textContent+='\n\n✅ Reunião encerrada.';running=false;document.getElementById('stop').disabled=true;}
+document.getElementById('stop').onclick=()=>{running=false;speechSynthesis.cancel()};
+document.getElementById('txt').addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.value.trim()){meeting(e.target.value.trim());e.target.value=''}});
+document.getElementById('mic').onclick=()=>{const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+if(!SR){log.textContent='⚠️ Este navegador não tem reconhecimento de voz. Use o campo de texto abaixo.';return}
+const rec=new SR();rec.lang='pt-BR';rec.interimResults=true;
+log.textContent='🎤 Ouvindo... fale o assunto';
+rec.onresult=e=>{let t='';for(const r of e.results)t+=r[0].transcript;log.textContent='🎤 '+t;
+if(e.results[e.results.length-1].isFinal)meeting(t)};
+rec.onerror=e=>{log.textContent='⚠️ Microfone: '+e.error+'. Permita o microfone ou use o texto.'};
+rec.start()};
+speechSynthesis.getVoices();
+</script></body></html>
